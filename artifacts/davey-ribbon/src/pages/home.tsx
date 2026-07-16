@@ -210,29 +210,29 @@ export default function Home() {
             </h3>
           </FadeIn>
           
-          <div className="grid md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-foreground/10">
+          <div className="grid md:grid-cols-2 gap-12 divide-y md:divide-y-0 md:divide-x divide-foreground/10">
             {[
               {
-                quote: "A masterwork of rural dread. Tait pulls you into the mud and doesn't let you breathe.",
-                author: "Locus Magazine"
+                quote: "In a plot as tangled as the ribbons flowing from Davey Ribbon's hands, Matthew Tait takes the reader on a roller coaster ride through the secrets of Cyclone Cove. All will be revealed by the story's climatic end. I believe Davey Ribbon is Matthew Tait's best work to date, a page-turner from start to finish.",
+                author: ""
               },
               {
-                quote: "Tait writes like Stephen Graham Jones at his most claustrophobic. Cyclone Cove is a town that will haunt your nightmares.",
-                author: "Nightmare Magazine"
-              },
-              {
-                quote: "An unrelenting, atmospheric triumph. You can smell the rot of the marsh on every page.",
-                author: "The Horror Review"
+                quote: "It begins with a gruesome murder and a very strange boy.\n\nWhat follows is a gentle stroll down a path with many forks. By the time you realise you are in very dark woods, it's too late.\n\nCharacter rich, well written and delightfully chilling. Davey Ribbon is a must read for fans of Matthew Tait.",
+                author: ""
               }
             ].map((review, i) => (
               <FadeIn key={i} delay={i * 0.2} className="pt-12 md:pt-0 md:px-12 first:pt-0 first:px-0">
                 <blockquote className="space-y-6 flex flex-col h-full justify-between">
-                  <p className="font-serif text-xl md:text-2xl text-foreground/80 italic leading-snug">
-                    "{review.quote}"
-                  </p>
-                  <footer className="text-xs uppercase tracking-widest text-accent font-medium">
-                    — {review.author}
-                  </footer>
+                  <div className="font-serif text-xl md:text-2xl text-foreground/80 italic leading-snug space-y-4">
+                    {review.quote.split('\n\n').map((para, j) => (
+                      <p key={j}>{j === 0 ? `"${para}` : para}{j === review.quote.split('\n\n').length - 1 ? '"' : ''}</p>
+                    ))}
+                  </div>
+                  {review.author && (
+                    <footer className="text-xs uppercase tracking-widest text-accent font-medium">
+                      — {review.author}
+                    </footer>
+                  )}
                 </blockquote>
               </FadeIn>
             ))}
