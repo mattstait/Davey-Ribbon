@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
+import parkStatue from '@assets/Park_1784184135766.jpg';
 
 export default function NewsClippingModal() {
   const [open, setOpen] = useState(false);
@@ -81,6 +82,18 @@ export default function NewsClippingModal() {
                 <p>
                   In the small New South Wales town of Cyclone Cove, this statue in June Park is the reminder of a dark and terrible past. Anonymously conceived and built, it stands as a true testament to the legend of Davey Ribbon — a boy who went missing (presumed murdered) over forty years ago.
                 </p>
+
+                <figure className="my-2">
+                  <img
+                    src={parkStatue}
+                    alt="The anonymous statue in June Park, Cyclone Cove"
+                    className="w-full object-cover grayscale contrast-[1.1] brightness-90"
+                    style={{ maxHeight: '420px', objectPosition: 'center top' }}
+                  />
+                  <figcaption className="text-center text-[10px] tracking-widest uppercase text-muted-foreground/60 mt-2">
+                    The anonymous statue, June Park — photographer unknown
+                  </figcaption>
+                </figure>
 
                 <p>
                   In a shocking crime that remains largely unsolved, a farmer in his seventies named Reginald Avery raped and murdered local school girl Janice Capeshaw. What the perpetrator did not initially know, however, was that his crime had a silent witness: David Ribera — a young boy with a rare form of autism who was known to the populace of Cyclone Cove as Davey Ribbon. This was due to his outward infatuation with the material — a product his mother sold as decorative wares. According to Reginald, this young and handicapped boy wandered into his sadistic fun and games. Consequently, Reginald killed him also — torturing the innocent after impaling him on a nearby tree. Despite Reginald's repeated and often graphic confessions, no remains of the boy were ever found — and this mystery only compounds a series of mysteries that have given rise to a local urban legend.
