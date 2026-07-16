@@ -13,8 +13,8 @@ export default function NewsClippingModal() {
         <motion.button
           onClick={() => setOpen(true)}
           data-testid="button-read-report"
-          whileHover={{ rotate: 0, scale: 1.02, y: -4 }}
-          initial={{ rotate: -1.2 }}
+          whileHover={{ scale: 1.02, y: -4 }}
+          initial={{}}
           transition={{ duration: 0.35, ease: 'easeOut' }}
           className="group relative w-full max-w-sm text-left cursor-pointer"
           style={{
