@@ -4,6 +4,7 @@ import coverImage from "@assets/MTAIT_DAVEYRIBBON_2_1784175032409.jpg";
 import inkIllustration from "@assets/Davey_Ribbon_4_1784175049097.jpg";
 import heroArt from "@assets/Ribbon_2_1784176637545.jpg";
 import { useEffect } from 'react';
+import NewsClippingModal from '@/components/NewsClippingModal';
 
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
   <motion.div
@@ -148,6 +149,11 @@ export default function Home() {
           </FadeIn>
         </div>
       </section>
+
+      {/* 3b. READ THE REPORT trigger */}
+      <div className="relative z-10">
+        <NewsClippingModal />
+      </div>
 
       {/* 4. SYNOPSIS CONTINUED & INK ART */}
       <section className="relative py-24 md:py-40 px-6">
