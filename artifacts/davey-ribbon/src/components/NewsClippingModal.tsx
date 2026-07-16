@@ -8,18 +8,58 @@ export default function NewsClippingModal() {
 
   return (
     <>
-      {/* Trigger */}
-      <div className="flex justify-center mt-16">
-        <button
+      {/* Trigger — newspaper clipping card */}
+      <div className="flex justify-center mt-16 mb-4 px-4">
+        <motion.button
           onClick={() => setOpen(true)}
           data-testid="button-read-report"
-          className="group flex flex-col items-center gap-3 text-muted-foreground hover:text-foreground transition-colors duration-500"
+          whileHover={{ rotate: 0, scale: 1.02, y: -4 }}
+          initial={{ rotate: -1.2 }}
+          transition={{ duration: 0.35, ease: 'easeOut' }}
+          className="group relative w-full max-w-sm text-left cursor-pointer"
+          style={{
+            background: 'hsl(40 18% 11%)',
+            boxShadow: '0 8px 40px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.5)',
+          }}
         >
-          <span className="uppercase tracking-[0.3em] text-xs font-medium">
-            Read the Report
-          </span>
-          <span className="block w-[1px] h-8 bg-gradient-to-b from-muted-foreground/50 to-transparent group-hover:from-accent/80 transition-colors duration-500" />
-        </button>
+          {/* Paper grain */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.05]"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+            }}
+          />
+          {/* Top accent */}
+          <div className="h-[2px] bg-gradient-to-r from-transparent via-accent/70 to-transparent" />
+
+          <div className="px-6 pt-4 pb-5 space-y-3">
+            {/* Masthead */}
+            <p className="text-accent/70 uppercase tracking-[0.3em] text-[9px] font-medium border-b border-foreground/10 pb-2">
+              Cyclone Cove Coastal Register · Special Report
+            </p>
+
+            {/* Headline */}
+            <h3 className="font-serif text-foreground/90 text-lg leading-snug">
+              The Legend of Davey Ribbon
+            </h3>
+
+            {/* Teaser */}
+            <p className="text-muted-foreground text-xs leading-relaxed line-clamp-2">
+              In the small New South Wales town of Cyclone Cove, the statue in June Park is the reminder of a dark and terrible past…
+            </p>
+
+            {/* CTA */}
+            <div className="flex items-center gap-2 pt-1">
+              <span className="uppercase tracking-[0.25em] text-[10px] font-medium text-accent group-hover:text-accent/80 transition-colors duration-300">
+                Read the Report
+              </span>
+              <span className="text-accent/60 group-hover:translate-x-1 transition-transform duration-300 text-xs">→</span>
+            </div>
+          </div>
+
+          {/* Bottom accent */}
+          <div className="h-[1px] bg-gradient-to-r from-transparent via-foreground/10 to-transparent" />
+        </motion.button>
       </div>
 
       {/* Modal */}
