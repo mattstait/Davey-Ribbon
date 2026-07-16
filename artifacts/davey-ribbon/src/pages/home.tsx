@@ -1,0 +1,301 @@
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Instagram, Twitter } from 'lucide-react';
+import coverImage from "@assets/MTAIT_DAVEYRIBBON_2_1784175032409.jpg";
+import inkIllustration from "@assets/Davey_Ribbon_4_1784175049097.jpg";
+import { useEffect } from 'react';
+
+const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-100px" }}
+    transition={{ duration: 1.2, delay, ease: [0.2, 0.65, 0.3, 0.9] }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+export default function Home() {
+  useEffect(() => {
+    // Force dark mode class on html just in case
+    document.documentElement.classList.add('dark');
+  }, []);
+
+  const { scrollYProgress } = useScroll();
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 0.2], [1, 1.05]);
+
+  return (
+    <div className="relative min-h-screen bg-background overflow-hidden selection:bg-accent/30 selection:text-white">
+      {/* Texture Overlays */}
+      <div className="noise-overlay" />
+      <div className="vignette" />
+
+      {/* 1. HERO SECTION */}
+      <section className="relative h-[100svh] flex flex-col items-center justify-center overflow-hidden pt-20">
+        {/* Background blur of cover */}
+        <motion.div 
+          style={{ opacity: heroOpacity, scale: heroScale }}
+          className="absolute inset-0 z-0"
+        >
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 blur-[60px] scale-110"
+            style={{ backgroundImage: `url(${coverImage})` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background" />
+        </motion.div>
+
+        <div className="relative z-10 container mx-auto px-6 flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, letterSpacing: '0.1em' }}
+            animate={{ opacity: 1, letterSpacing: '0.25em' }}
+            transition={{ duration: 2, ease: "easeOut", delay: 0.5 }}
+          >
+            <p className="text-accent uppercase text-xs md:text-sm tracking-widest mb-12 font-medium">
+              A Novel by Matthew Tait
+            </p>
+          </motion.div>
+
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.5, delay: 1 }}
+            className="font-serif text-5xl md:text-8xl lg:text-[10rem] font-bold text-white leading-none tracking-tighter mb-8"
+          >
+            DAVEY
+            <br />
+            RIBBON
+          </motion.h1>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 2, delay: 2 }}
+            className="max-w-2xl mx-auto"
+          >
+            <p className="text-xl md:text-2xl text-muted-foreground font-serif italic mb-16">
+              "Some towns have ghost stories. <br className="hidden md:block" />
+              <span className="text-foreground/90">Cyclone Cove has Davey Ribbon.</span>"
+            </p>
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 3 }}
+            className="animate-bounce"
+          >
+            <div className="w-[1px] h-16 bg-gradient-to-b from-muted-foreground/0 via-muted-foreground/50 to-muted-foreground/0" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 2. EVIDENCE (COVER & BUY) */}
+      <section className="relative z-10 py-24 md:py-32 px-6">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
+            <FadeIn>
+              <div className="relative aspect-[2/3] max-w-md mx-auto group">
+                <div className="absolute inset-0 bg-primary/20 blur-3xl -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
+                <img 
+                  src={coverImage} 
+                  alt="Davey Ribbon Cover" 
+                  className="w-full h-full object-cover shadow-2xl shadow-black/80 ring-1 ring-white/10 grayscale-[20%] group-hover:grayscale-0 transition-all duration-1000"
+                />
+              </div>
+            </FadeIn>
+            
+            <div className="flex flex-col justify-center space-y-12">
+              <FadeIn delay={0.2}>
+                <h2 className="font-serif text-3xl md:text-5xl text-foreground mb-6">
+                  The Legend Returns
+                </h2>
+                <div className="w-12 h-[1px] bg-accent mb-8" />
+                <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-10">
+                  Cyclone Cove is a town built on secrets and sinking mud. For generations, the children here have whispered the name Davey Ribbon—a boy in an oversized black coat who waits where the blackwater meets the reeds. To the adults, he’s a ghost story. To the kids, he’s a warning.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <a href="#" className="flex items-center justify-center px-6 py-4 border border-foreground/20 hover:border-accent hover:bg-accent/10 hover:text-white transition-all duration-500 uppercase tracking-widest text-sm text-foreground/80">
+                    Amazon
+                  </a>
+                  <a href="#" className="flex items-center justify-center px-6 py-4 border border-foreground/20 hover:border-accent hover:bg-accent/10 hover:text-white transition-all duration-500 uppercase tracking-widest text-sm text-foreground/80">
+                    Barnes & Noble
+                  </a>
+                  <a href="#" className="flex items-center justify-center px-6 py-4 border border-foreground/20 hover:border-accent hover:bg-accent/10 hover:text-white transition-all duration-500 uppercase tracking-widest text-sm text-foreground/80">
+                    Audible
+                  </a>
+                  <a href="#" className="flex items-center justify-center px-6 py-4 border border-accent/40 bg-accent/5 hover:bg-accent/20 hover:text-white transition-all duration-500 uppercase tracking-widest text-sm text-accent">
+                    Signed Copy
+                  </a>
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. PULL QUOTE */}
+      <section className="relative py-32 md:py-48 px-6 bg-black/50 overflow-hidden">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
+        
+        <div className="container mx-auto max-w-4xl text-center relative z-10">
+          <FadeIn>
+            <span className="font-serif text-8xl text-accent/40 absolute -top-12 -left-8 md:-left-16 leading-none">"</span>
+            <blockquote className="font-serif text-2xl md:text-4xl lg:text-5xl text-foreground/90 leading-tight md:leading-tight italic">
+              They found the teeth in the marsh, but they never found the boy. And if you listen when the tide pulls back, you'll know exactly why they stopped looking.
+            </blockquote>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* 4. SYNOPSIS CONTINUED & INK ART */}
+      <section className="relative py-24 md:py-40 px-6">
+        <div className="container mx-auto max-w-5xl">
+          <div className="grid md:grid-cols-12 gap-12 lg:gap-20 items-start">
+            <div className="md:col-span-5 order-2 md:order-1">
+              <FadeIn>
+                <div className="sticky top-24 relative ring-1 ring-white/5 bg-background p-2">
+                  <img 
+                    src={inkIllustration} 
+                    alt="Davey Ribbon Interior Art" 
+                    className="w-full h-auto grayscale opacity-80 mix-blend-lighten"
+                  />
+                  <p className="mt-4 text-xs tracking-widest text-muted-foreground uppercase text-center font-serif">
+                    Exhibit A: Recovered Sketch
+                  </p>
+                </div>
+              </FadeIn>
+            </div>
+            
+            <div className="md:col-span-7 order-1 md:order-2 space-y-8 text-lg text-muted-foreground leading-relaxed">
+              <FadeIn>
+                <p>
+                  When photographer Elias Thorne returns to the coastal town to settle his estranged father's estate, he expects to confront the painful memories of a childhood he barely survived. Instead, he finds a community suffocating under a collective silence.
+                </p>
+              </FadeIn>
+              <FadeIn delay={0.2}>
+                <p>
+                  The old rituals are still observed. The windows are still locked at twilight. And the local police still refuse to patrol the eastern marshland after dark.
+                </p>
+              </FadeIn>
+              <FadeIn delay={0.4}>
+                <p>
+                  But the marsh is changing. Something that was buried long ago is beginning to surface, and Elias is about to learn that some legends aren't born from imagination—they are born from memory. 
+                </p>
+                <p className="mt-6 text-foreground font-serif italic text-2xl">
+                  And Davey Ribbon is tired of being forgotten.
+                </p>
+              </FadeIn>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. REVIEWS */}
+      <section className="relative py-24 px-6 bg-black">
+        <div className="container mx-auto max-w-6xl">
+          <FadeIn>
+            <h3 className="text-xs tracking-[0.3em] uppercase text-center text-muted-foreground mb-16">
+              Critical Reception
+            </h3>
+          </FadeIn>
+          
+          <div className="grid md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-foreground/10">
+            {[
+              {
+                quote: "A masterwork of rural dread. Tait pulls you into the mud and doesn't let you breathe.",
+                author: "Locus Magazine"
+              },
+              {
+                quote: "Tait writes like Stephen Graham Jones at his most claustrophobic. Cyclone Cove is a town that will haunt your nightmares.",
+                author: "Nightmare Magazine"
+              },
+              {
+                quote: "An unrelenting, atmospheric triumph. You can smell the rot of the marsh on every page.",
+                author: "The Horror Review"
+              }
+            ].map((review, i) => (
+              <FadeIn key={i} delay={i * 0.2} className="pt-12 md:pt-0 md:px-12 first:pt-0 first:px-0">
+                <blockquote className="space-y-6 flex flex-col h-full justify-between">
+                  <p className="font-serif text-xl md:text-2xl text-foreground/80 italic leading-snug">
+                    "{review.quote}"
+                  </p>
+                  <footer className="text-xs uppercase tracking-widest text-accent font-medium">
+                    — {review.author}
+                  </footer>
+                </blockquote>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. AUTHOR INTERVIEW */}
+      <section className="relative py-32 md:py-48 px-6">
+        <div className="container mx-auto max-w-3xl">
+          <FadeIn>
+            <div className="mb-20 text-center">
+              <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">A Conversation with Matthew Tait</h2>
+              <div className="w-12 h-[1px] bg-primary mx-auto" />
+            </div>
+          </FadeIn>
+
+          <div className="space-y-16">
+            <FadeIn>
+              <div className="space-y-4 border-l border-primary/30 pl-6 md:pl-10">
+                <h4 className="text-xs uppercase tracking-widest text-accent font-bold mb-2">Q: Where did Davey Ribbon come from?</h4>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  "There’s a stretch of coastline near where I grew up that always felt... wrong. Too quiet. Too old. Davey was born from that silence. He’s the thing you think you see out of the corner of your eye when the fog rolls in."
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn>
+              <div className="space-y-4 border-l border-primary/30 pl-6 md:pl-10">
+                <h4 className="text-xs uppercase tracking-widest text-accent font-bold mb-2">Q: What scares you about small towns?</h4>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  "The proximity. Everyone knows everything, but they agree on what not to talk about. The true horror isn't the monster in the woods—it's the collective decision by an entire community to look the other way while someone gets dragged into the trees."
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn>
+              <div className="space-y-4 border-l border-primary/30 pl-6 md:pl-10">
+                <h4 className="text-xs uppercase tracking-widest text-accent font-bold mb-2">Q: What do you want readers to feel when they close the book?</h4>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  "Cold. I want them to double-check their locks and wonder if the creak in the floorboards is just the house settling, or if something followed them home from Cyclone Cove."
+                </p>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FOOTER */}
+      <footer className="relative py-12 px-6 border-t border-foreground/5 bg-black">
+        <div className="container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="text-center md:text-left">
+            <p className="font-serif text-2xl text-foreground mb-1">Matthew Tait</p>
+            <p className="text-xs text-muted-foreground tracking-widest uppercase">
+              © {new Date().getFullYear()} All Rights Reserved.
+            </p>
+          </div>
+          
+          <div className="flex gap-6">
+            <a href="#" className="text-muted-foreground hover:text-white transition-colors">
+              <Twitter className="w-5 h-5" />
+            </a>
+            <a href="#" className="text-muted-foreground hover:text-white transition-colors">
+              <Instagram className="w-5 h-5" />
+            </a>
+            <a href="#" className="text-muted-foreground hover:text-white transition-colors text-sm uppercase tracking-widest font-medium flex items-center gap-2">
+              Goodreads
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Davey Ribbon — Book Launch"
+version = "1.0.0"
+id = "artifacts/davey-ribbon"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21046
+
+[services.development]
+run = "pnpm --filter @workspace/davey-ribbon run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/davey-ribbon", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/davey-ribbon/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21046"
+BASE_PATH = "/"
