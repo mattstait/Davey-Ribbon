@@ -113,7 +113,7 @@ export default function Home() {
                 </h2>
                 <div className="w-12 h-[1px] bg-accent mb-8" />
                 <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-10">
-                  Cyclone Cove is a town built on secrets and sinking mud. For generations, the children here have whispered the name Davey Ribbon—a boy in an oversized black coat who waits where the blackwater meets the reeds. To the adults, he’s a ghost story. To the kids, he’s a warning.
+                  Hidden among the windswept sheoaks of Cyclone Cove lies Wyvern Way, where decades ago a young boy witnessed something no child ever should. What happened that day should have been forgotten. Instead, it became a legend.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a href="#" className="flex items-center justify-center px-6 py-4 border border-foreground/20 hover:border-accent hover:bg-accent/10 hover:text-white transition-all duration-500 uppercase tracking-widest text-sm text-foreground/80">
@@ -172,20 +172,23 @@ export default function Home() {
             <div className="md:col-span-7 order-1 md:order-2 space-y-8 text-lg text-muted-foreground leading-relaxed">
               <FadeIn>
                 <p>
-                  When photographer Elias Thorne returns to the coastal town to settle his estranged father's estate, he expects to confront the painful memories of a childhood he barely survived. Instead, he finds a community suffocating under a collective silence.
+                  Now the quiet coastal town lives beneath the shadow of old secrets. The powerful Azarcheal Systems Conglomerate has transformed Cyclone Cove into one of Australia's most technologically advanced communities, while rumours of strange happenings continue to drift through its streets like sea mist.
                 </p>
               </FadeIn>
               <FadeIn delay={0.2}>
                 <p>
-                  The old rituals are still observed. The windows are still locked at twilight. And the local police still refuse to patrol the eastern marshland after dark.
+                  From the hilltop mansion of the enigmatic Norman Perks to the whispered stories shared by local children, one name refuses to disappear.
+                </p>
+                <p className="mt-4 font-serif italic text-2xl text-foreground/90">
+                  Davey Ribbon.
                 </p>
               </FadeIn>
               <FadeIn delay={0.4}>
                 <p>
-                  But the marsh is changing. Something that was buried long ago is beginning to surface, and Elias is about to learn that some legends aren't born from imagination—they are born from memory. 
+                  Some believe he was a gifted child. Others insist he never truly left Wyvern Way. As the Drowned Coast Carnival arrives and the past begins to stir, the lives of children and adults alike are drawn towards a reckoning decades in the making.
                 </p>
-                <p className="mt-6 text-foreground font-serif italic text-2xl">
-                  And Davey Ribbon is tired of being forgotten.
+                <p className="mt-6 text-foreground font-serif italic text-xl">
+                  Because every town has its ghost story. Cyclone Cove has Davey Ribbon.
                 </p>
               </FadeIn>
             </div>
