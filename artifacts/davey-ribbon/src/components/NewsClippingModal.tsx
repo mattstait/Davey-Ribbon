@@ -88,10 +88,10 @@ export default function NewsClippingModal() {
                     src={parkStatue}
                     alt="The anonymous statue in June Park, Cyclone Cove"
                     className="w-full object-cover grayscale contrast-[1.1] brightness-90"
-                    style={{ maxHeight: '420px', objectPosition: 'center top' }}
+                    style={{ maxHeight: '580px', objectPosition: 'center top' }}
                   />
                   <figcaption className="text-center text-[10px] tracking-widest uppercase text-muted-foreground/60 mt-2">
-                    The anonymous statue, June Park — photographer unknown
+                    Anonymous statue, June Park — photographer unknown
                   </figcaption>
                 </figure>
 
