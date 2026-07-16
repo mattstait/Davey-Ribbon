@@ -251,32 +251,51 @@ export default function Home() {
           </FadeIn>
 
           <div className="space-y-16">
-            <FadeIn>
-              <div className="space-y-4 border-l border-primary/30 pl-6 md:pl-10">
-                <h4 className="text-xs uppercase tracking-widest text-accent font-bold mb-2">Q: Where did Davey Ribbon come from?</h4>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  "There’s a stretch of coastline near where I grew up that always felt... wrong. Too quiet. Too old. Davey was born from that silence. He’s the thing you think you see out of the corner of your eye when the fog rolls in."
-                </p>
-              </div>
-            </FadeIn>
-
-            <FadeIn>
-              <div className="space-y-4 border-l border-primary/30 pl-6 md:pl-10">
-                <h4 className="text-xs uppercase tracking-widest text-accent font-bold mb-2">Q: What scares you about small towns?</h4>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  "The proximity. Everyone knows everything, but they agree on what not to talk about. The true horror isn't the monster in the woods—it's the collective decision by an entire community to look the other way while someone gets dragged into the trees."
-                </p>
-              </div>
-            </FadeIn>
-
-            <FadeIn>
-              <div className="space-y-4 border-l border-primary/30 pl-6 md:pl-10">
-                <h4 className="text-xs uppercase tracking-widest text-accent font-bold mb-2">Q: What do you want readers to feel when they close the book?</h4>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  "Cold. I want them to double-check their locks and wonder if the creak in the floorboards is just the house settling, or if something followed them home from Cyclone Cove."
-                </p>
-              </div>
-            </FadeIn>
+            {[
+              {
+                q: "Where did the idea of the book come from?",
+                a: "Years ago (I think this may have been as far back as 2006), my younger brother and I decided on a brainstorming session for a collaborative effort of dark fiction. We are both cut from similar creative cloth (he a talented illustrator), with myself applying a life-long fixation with the horror genre into the Australian horror community by writing for HorrorScope. It was a session that didn't last long … but he provided me with a few illustrations that would eventually germinate into what would become DAVEY RIBBON. Mainly, this was my ambitious attempt to pay homage to the stories I grew up with featuring small town mythos. I had already pursued the world-building path with the broader arc of a story called OLEARIA. Now it was time to scale down the canvas — to use a modern Australian town and its populace as a cauldron on the cusp of Hell. The trick here was sculpting a worthy antagonist — creating a fiend that was almost child-like in its sense of manipulating human beings."
+              },
+              {
+                q: "What genre does your book fall under?",
+                a: "I think the story is probably too subtle for HORROR. Let's just stick with dark fiction."
+              },
+              {
+                q: "What actors would you choose to play the part in a movie rendition?",
+                a: "I wouldn't want to give away the title character with an image… or any others for that matter. The beauty of the written word is that it creates a lens that is entirely at the discretion of the reader. If you had gone to see The Shining before actually reading the book, chances are you would see nobody else but Jack Nicholson's face strutting around on those pages. For me, that's utterly limiting.\n\nThat said, I could easily imagine Timothy Hutton playing Sean Hunt — and perhaps a younger Max Von Sydow playing Norman Perks. If she was at all interested I'd let Amy Lee of Evanescence play Samara Reagan."
+              },
+              {
+                q: "What is the one sentence synopsis of your book?",
+                a: "The story of Davey Ribbon is told in reverential whispers."
+              },
+              {
+                q: "How long did it take you to write the first draft of the manuscript?",
+                a: "Although the story isn't overly ambitious this was years in the making because I kept putting it aside for months at a time. It was only on the advice of someone very dear to me that I decided to go ahead and finish the story."
+              },
+              {
+                q: "What other books would you compare this to within your genre?",
+                a: "The initial seeds were probably planted with King's Needful Things. But after that it has kind of morphed into more of a ghost story along the lines of the movie Darkness Falls."
+              },
+              {
+                q: "Who or what inspired you to write this book?",
+                a: "No one thing, really. Just that it was time to try and dig something big out of the sand."
+              },
+              {
+                q: "What else about the book might pique a reader's interest?",
+                a: "For those people who have read and enjoyed my shorter works, this is Matthew Tait shifting gears and moving up a notch. Although a lot of the story here can be classified as homage, there is also a lot of recognizable heart from my own life — something that I try to instil in everything I write. It's the old adage of simple revenge — but it's also how myths and legends are told through reverential whispers … and how they are manipulated over time to be given a form of life itself.\n\nAnd one last thing … if it had a soundtrack it would be something composed by Christopher Young."
+              },
+            ].map(({ q, a }, i) => (
+              <FadeIn key={i}>
+                <div className="space-y-4 border-l border-primary/30 pl-6 md:pl-10">
+                  <h4 className="text-xs uppercase tracking-widest text-accent font-bold">{q}</h4>
+                  <div className="space-y-4">
+                    {a.split('\n\n').map((para, j) => (
+                      <p key={j} className="text-lg text-muted-foreground leading-relaxed">{para}</p>
+                    ))}
+                  </div>
+                </div>
+              </FadeIn>
+            ))}
           </div>
         </div>
       </section>
