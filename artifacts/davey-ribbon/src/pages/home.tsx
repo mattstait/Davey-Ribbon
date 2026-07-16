@@ -128,6 +128,16 @@ export default function Home() {
                     eBook
                   </a>
                 </div>
+
+                {/* Award nomination */}
+                <div className="flex items-center gap-4 pt-2">
+                  <div className="flex-1 h-[1px] bg-foreground/10" />
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground/60 text-center leading-relaxed">
+                    Nominated · Best Novel<br />
+                    Australasian Shadows Awards 2014
+                  </p>
+                  <div className="flex-1 h-[1px] bg-foreground/10" />
+                </div>
               </FadeIn>
             </div>
           </div>
