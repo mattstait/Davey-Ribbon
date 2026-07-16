@@ -142,7 +142,8 @@ export default function Home() {
           <FadeIn>
             <span className="font-serif text-8xl text-accent/40 absolute -top-12 -left-8 md:-left-16 leading-none">"</span>
             <blockquote className="font-serif text-2xl md:text-4xl lg:text-5xl text-foreground/90 leading-tight md:leading-tight italic">
-              They found the teeth in the marsh, but they never found the boy. And if you listen when the tide pulls back, you'll know exactly why they stopped looking.
+              Everyone in Cyclone Cove knows the story of Davey Ribbon.<br className="hidden md:block" />
+              <span className="text-foreground/70">Nobody tells it the same way twice.</span>
             </blockquote>
           </FadeIn>
         </div>
