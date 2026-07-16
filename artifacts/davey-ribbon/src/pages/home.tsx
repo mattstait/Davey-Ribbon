@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Instagram, Twitter } from 'lucide-react';
 import coverImage from "@assets/MTAIT_DAVEYRIBBON_2_1784175032409.jpg";
 import inkIllustration from "@assets/Davey_Ribbon_4_1784175049097.jpg";
+import heroArt from "@assets/Ribbon_2_1784176637545.jpg";
 import { useEffect } from 'react';
 
 const FadeIn = ({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) => (
@@ -34,16 +35,19 @@ export default function Home() {
 
       {/* 1. HERO SECTION */}
       <section className="relative h-[100svh] flex flex-col items-center justify-center overflow-hidden pt-20">
-        {/* Background blur of cover */}
+        {/* Hero background — spooky artwork */}
         <motion.div 
           style={{ opacity: heroOpacity, scale: heroScale }}
           className="absolute inset-0 z-0"
         >
           <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 blur-[60px] scale-110"
-            style={{ backgroundImage: `url(${coverImage})` }}
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${heroArt})` }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background" />
+          {/* Dark veil: heavy at top and bottom, lighter in centre so the figure shows */}
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/30 to-background" />
+          {/* Side fades to blend into page */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60" />
         </motion.div>
 
         <div className="relative z-10 container mx-auto px-6 flex flex-col items-center text-center">
