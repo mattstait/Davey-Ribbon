@@ -284,7 +284,7 @@ export default function Home() {
               },
               {
                 q: "How long did it take you to write the first draft of the manuscript?",
-                a: "Although the story isn't overly ambitious this was years in the making because I kept putting it aside for months at a time. It was only on the advice of someone very dear to me that I decided to go ahead and finish the story."
+                a: "The first, uncertain version of Davey Ribbon was composed in 2013. In early 2026, I went back to the drawing board with the entire project, re-drafting every line in longhand (almost 700 pages) over a seven month period."
               },
               {
                 q: "What other books would you compare this to within your genre?",
