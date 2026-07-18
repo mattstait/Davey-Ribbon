@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Instagram, Twitter } from 'lucide-react';
+import darkCribLogo from '@assets/Dark_Crib_Publishing_1_1784410749777.jpg';
 import coverImage from "@assets/MTAIT_DAVEYRIBBON_2_1784175032409.jpg";
 import inkIllustration from "@assets/Davey_Ribbon_4_1784175049097.jpg";
 import heroArt from "@assets/Ribbon_2_1784176637545.jpg";
@@ -321,26 +321,34 @@ export default function Home() {
       </section>
 
       {/* 7. FOOTER */}
-      <footer className="relative py-12 px-6 border-t border-foreground/5 bg-black">
-        <div className="container mx-auto max-w-6xl flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="text-center md:text-left">
-            <p className="font-serif text-2xl text-foreground mb-1">Matthew Tait</p>
-            <p className="text-xs text-muted-foreground tracking-widest uppercase">
+      <footer className="relative py-16 px-6 border-t border-foreground/5 bg-black">
+        <div className="container mx-auto max-w-6xl flex flex-col items-center gap-10">
+
+          {/* Logo */}
+          <a href="https://matthewtaitauthor.com" target="_blank" rel="noopener noreferrer">
+            <img
+              src={darkCribLogo}
+              alt="Dark Crib Publications"
+              className="w-36 md:w-44 opacity-80 hover:opacity-100 transition-opacity duration-500 invert"
+            />
+          </a>
+
+          {/* Name + copyright */}
+          <div className="text-center">
+            <p className="font-serif text-2xl text-foreground mb-2">Matthew Tait</p>
+            <a
+              href="https://matthewtaitauthor.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-muted-foreground hover:text-accent tracking-widest uppercase transition-colors duration-300"
+            >
+              matthewtaitauthor.com
+            </a>
+            <p className="text-xs text-muted-foreground/40 tracking-widest uppercase mt-3">
               © {new Date().getFullYear()} All Rights Reserved.
             </p>
           </div>
-          
-          <div className="flex gap-6">
-            <a href="#" className="text-muted-foreground hover:text-white transition-colors">
-              <Twitter className="w-5 h-5" />
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-white transition-colors">
-              <Instagram className="w-5 h-5" />
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-white transition-colors text-sm uppercase tracking-widest font-medium flex items-center gap-2">
-              Goodreads
-            </a>
-          </div>
+
         </div>
       </footer>
     </div>
