@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import parkStatue from '@assets/Park_1784184135766.jpg';
+import parkStatue from '@assets/ChatGPT_Image_Jul_19,_2026,_07_38_25_AM_1784412665931.jpg';
 
 export default function NewsClippingModal() {
   const [open, setOpen] = useState(false);
