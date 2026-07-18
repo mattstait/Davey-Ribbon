@@ -296,7 +296,7 @@ export default function Home() {
               },
               {
                 q: "What else about the book might pique a reader's interest?",
-                a: "For those people who have read and enjoyed my shorter works, this is Matthew Tait shifting gears and moving up a notch. Although a lot of the story here can be classified as homage, there is also a lot of recognizable heart from my own life — something that I try to instil in everything I write. It's the old adage of simple revenge — but it's also how myths and legends are told through reverential whispers … and how they are manipulated over time to be given a form of life itself.\n\nAnd one last thing … if it had a soundtrack it would be something composed by Christopher Young."
+                a: "For those people who have read and enjoyed %%Ghosts In A Desert World%%, this is Tait shifting gears into the novel format. Although a lot of the story here can be classified as homage, there is also plenty of stuff from my own life — something I'll always try to instil. %%Davey Ribbon%% is about wrongs being made right, but it's also how myths and legends are born … and how they're manipulated over time to be given a second life."
               },
             ].map(({ q, a }, i) => (
               <FadeIn key={i}>
