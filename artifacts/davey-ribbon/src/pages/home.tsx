@@ -3,6 +3,7 @@ import darkCribLogo from '@assets/Dark_Crib_Publishing_1_1784410749777.jpg';
 import coverImage from "@assets/MTAIT_DAVEYRIBBON_2_1784175032409.jpg";
 import inkIllustration from "@assets/Davey_Ribbon_4_1784175049097.jpg";
 import heroArt from "@assets/Ribbon_2_1784176637545.jpg";
+import parkStatue from "@assets/Park_1784184135766.jpg";
 import { useEffect } from 'react';
 import NewsClippingModal from '@/components/NewsClippingModal';
 
@@ -255,7 +256,14 @@ export default function Home() {
       </section>
 
       {/* 6. AUTHOR INTERVIEW */}
-      <section className="relative py-32 md:py-48 px-6">
+      <section className="relative py-32 md:py-48 px-6 overflow-hidden">
+        {/* Subtle background image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${parkStatue})` }}
+        />
+        <div className="absolute inset-0 bg-background/92" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         <div className="container mx-auto max-w-3xl">
           <FadeIn>
             <div className="mb-20 text-center">
