@@ -280,7 +280,7 @@ export default function Home() {
               },
               {
                 q: "What is the one sentence synopsis of your book?",
-                a: "The story of Davey Ribbon is told in reverential whispers."
+                a: "Nobody tells the story of Davey Ribbon above a whisper."
               },
               {
                 q: "How long did it take you to write the first draft of the manuscript?",
