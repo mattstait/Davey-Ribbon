@@ -288,7 +288,7 @@ export default function Home() {
               },
               {
                 q: "What other books would you compare this to within your genre?",
-                a: "The initial seeds were probably planted with King's Needful Things. But after that it has kind of morphed into more of a ghost story along the lines of the movie Darkness Falls."
+                a: "The initial seeds were probably planted with King's %%Needful Things%%. But after that, it kind of morphed into more of a ghost story along the lines of the film %%Darkness Falls%%."
               },
               {
                 q: "Who or what inspired you to write this book?",
