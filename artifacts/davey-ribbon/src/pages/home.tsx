@@ -276,7 +276,7 @@ export default function Home() {
               },
               {
                 q: "What actors would you choose to play the part in a movie rendition?",
-                a: "I wouldn't want to give away the title character with an image… or any others for that matter. The beauty of the written word is that it creates a lens that is entirely at the discretion of the reader. If you had gone to see The Shining before actually reading the book, chances are you would see nobody else but Jack Nicholson's face strutting around on those pages. For me, that's utterly limiting.\n\nThat said, I could easily imagine Timothy Hutton playing Sean Hunt — and perhaps a younger Max Von Sydow playing Norman Perks. If she was at all interested I'd let Amy Lee of Evanescence play Samara Reagan."
+                a: "I wouldn't want to give away the title character with an image … or others, for that matter. The beauty of the written word is that it creates a lens that is entirely at the discretion of the reader. If you had gone to see %%The Shining%% before actually reading the book, chances are you would see nobody else but Jack Nicholson's face strutting around on those pages. For me, that's limiting.\n\nAll that said, I could easily imagine Timothy Hutton playing Sean Hunt … and perhaps a younger Max Von Sydow playing Norman Perks. If she was at all interested, I'd let Amy Lee of Evanescence play Samara Reagan."
               },
               {
                 q: "What is the one sentence synopsis of your book?",
