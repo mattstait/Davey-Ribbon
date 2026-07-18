@@ -220,7 +220,7 @@ export default function Home() {
             </h3>
           </FadeIn>
           
-          <div className="grid md:grid-cols-2 gap-12 divide-y md:divide-y-0 md:divide-x divide-foreground/10">
+          <div className="grid md:grid-cols-3 gap-12 divide-y md:divide-y-0 md:divide-x divide-foreground/10">
             {[
               {
                 quote: "In a plot as tangled as the ribbons flowing from Davey Ribbon's hands, Matthew Tait takes the reader on a roller coaster ride through the secrets of Cyclone Cove. All will be revealed by the story's climatic end. I believe Davey Ribbon is Matthew Tait's best work to date, a page-turner from start to finish.",
@@ -228,6 +228,10 @@ export default function Home() {
               },
               {
                 quote: "It begins with a gruesome murder and a very strange boy.\n\nWhat follows is a gentle stroll down a path with many forks. By the time you realise you are in very dark woods, it's too late.\n\nCharacter rich, well written and delightfully chilling. Davey Ribbon is a must read for fans of Matthew Tait.",
+                author: ""
+              },
+              {
+                quote: "Great read! It has all the hallmarks of small-town gone bad that reminds me of one of King's small-town horrors. Highly recommended!",
                 author: ""
               }
             ].map((review, i) => (
