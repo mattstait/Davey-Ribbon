@@ -272,7 +272,7 @@ export default function Home() {
               },
               {
                 q: "What genre does your book fall under?",
-                a: "I think the story is probably too subtle for HORROR. Let's just stick with dark fiction."
+                a: "Old school Horror Fiction."
               },
               {
                 q: "What actors would you choose to play the part in a movie rendition?",
