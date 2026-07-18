@@ -264,7 +264,7 @@ export default function Home() {
             {[
               {
                 q: "Where did the idea of the book come from?",
-                a: "Years ago (I think this may have been as far back as 2006), my younger brother and I decided on a brainstorming session for a collaborative effort of dark fiction. We are both cut from similar creative cloth (he a talented illustrator), with myself applying a life-long fixation with the horror genre into the Australian horror community by writing for HorrorScope. It was a session that didn't last long … but he provided me with a few illustrations that would eventually germinate into what would become DAVEY RIBBON. Mainly, this was my ambitious attempt to pay homage to the stories I grew up with featuring small town mythos. I had already pursued the world-building path with the broader arc of a story called OLEARIA. Now it was time to scale down the canvas — to use a modern Australian town and its populace as a cauldron on the cusp of Hell. The trick here was sculpting a worthy antagonist — creating a fiend that was almost child-like in its sense of manipulating human beings."
+                a: "Years ago (I think this may have been as far back as 2006), my younger brother and I decided to brainstorm a collaborative effort of dark fiction. We are both cut from similar creative cloth (he a talented illustrator), myself having a life-long fixation with the horror genre. It was a brief session … but he provided me with a few illustrations that would eventually germinate into what would become %%Davey Ribbon%%. Mainly, this was an ambitious attempt to pay homage to the stories I grew up with featuring small town myths. I had already pursued a world-building path with the broader arc of a story called %%The Hope of Kinfold%%. Now it was time to scale the canvas down — to use a modern Australian town and its populace as the setting for a bubbling cauldron. The trick was sculpting a worthy antagonist … creating a fiend almost child-like in its sense of manipulating humans."
               },
               {
                 q: "What genre does your book fall under?",
@@ -300,7 +300,13 @@ export default function Home() {
                   <h4 className="text-xs uppercase tracking-widest text-accent font-bold">{q}</h4>
                   <div className="space-y-4">
                     {a.split('\n\n').map((para, j) => (
-                      <p key={j} className="text-lg text-muted-foreground leading-relaxed">{para}</p>
+                      <p key={j} className="text-lg text-muted-foreground leading-relaxed">
+                        {para.split(/(%%[^%]+%%)/g).map((chunk, k) =>
+                          chunk.startsWith('%%') && chunk.endsWith('%%')
+                            ? <em key={k}>{chunk.slice(2, -2)}</em>
+                            : chunk
+                        )}
+                      </p>
                     ))}
                   </div>
                 </div>
