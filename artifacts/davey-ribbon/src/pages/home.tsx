@@ -233,7 +233,7 @@ export default function Home() {
                 author: ""
               },
               {
-                quote: "It begins with a gruesome murder and a very strange boy.\n\nWhat follows is a gentle stroll down a path with many forks. By the time you realise you are in very dark woods, it's too late.\n\nCharacter rich, well written and delightfully chilling. Davey Ribbon is a must read for fans of Matthew Tait.",
+                quote: "It begins with a gruesome murder and a very strange boy. What follows is a gentle stroll down a path with many forks. By the time you realise you are in very dark woods, it's too late.\n\nCharacter rich, well written and delightfully chilling. Davey Ribbon is a must read for fans of Matthew Tait.",
                 author: ""
               },
               {
