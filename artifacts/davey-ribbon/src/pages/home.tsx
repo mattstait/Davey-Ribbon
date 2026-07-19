@@ -74,10 +74,19 @@ export default function Home() {
             RIBBON
           </motion.h1>
 
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.5, delay: 1.8 }}
+            className="uppercase tracking-[0.3em] text-xs md:text-sm text-accent font-medium mb-10"
+          >
+            Arriving October, 2026
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 2, delay: 2 }}
+            transition={{ duration: 2, delay: 2.4 }}
             className="max-w-2xl mx-auto"
           >
             <p className="text-xl md:text-2xl text-muted-foreground font-serif italic mb-16">
