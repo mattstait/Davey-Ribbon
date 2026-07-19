@@ -262,7 +262,7 @@ export default function Home() {
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url(${parkStatue})` }}
         />
-        <div className="absolute inset-0 bg-background/92" />
+        <div className="absolute inset-0 bg-background/82" />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
         <div className="relative z-10 container mx-auto max-w-3xl">
           <FadeIn>
