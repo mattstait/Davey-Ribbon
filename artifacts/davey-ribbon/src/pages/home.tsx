@@ -264,7 +264,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-background/92" />
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background" />
-        <div className="container mx-auto max-w-3xl">
+        <div className="relative z-10 container mx-auto max-w-3xl">
           <FadeIn>
             <div className="mb-20 text-center">
               <h2 className="font-serif text-3xl md:text-4xl text-foreground mb-4">A Conversation with Matthew Tait</h2>
