@@ -131,13 +131,8 @@ export default function Home() {
                 <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-10">
                   Hidden among the windswept sheoaks of Cyclone Cove lies Wyvern Way, where decades ago a young boy witnessed something no child ever should. What happened that day should have been forgotten. Instead, it became a legend.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <a href="#" data-testid="button-buy-paperback" className="flex items-center justify-center px-6 py-4 border border-accent/40 bg-accent/5 hover:bg-accent/20 hover:text-white transition-all duration-500 uppercase tracking-widest text-sm text-accent">
-                    Paperback
-                  </a>
-                  <a href="#" data-testid="button-buy-ebook" className="flex items-center justify-center px-6 py-4 border border-foreground/20 hover:border-accent hover:bg-accent/10 hover:text-white transition-all duration-500 uppercase tracking-widest text-sm text-foreground/80">
-                    eBook
-                  </a>
+                <div className="flex items-center justify-center px-6 py-4 border border-foreground/10 uppercase tracking-widest text-sm text-muted-foreground/40 cursor-default select-none">
+                  Available October 2026
                 </div>
 
                 {/* Award nomination */}
