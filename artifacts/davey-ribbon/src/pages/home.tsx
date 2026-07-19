@@ -78,7 +78,8 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5, delay: 1.8 }}
-            className="uppercase tracking-[0.3em] text-xs md:text-sm text-accent font-medium mb-10"
+            className="uppercase tracking-[0.3em] text-xs md:text-sm font-medium mb-10"
+            style={{ color: 'hsl(5 70% 62%)' }}
           >
             Arriving October, 2026
           </motion.p>
