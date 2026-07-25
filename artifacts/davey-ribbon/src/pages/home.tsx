@@ -362,6 +362,34 @@ export default function Home() {
             </p>
           </div>
 
+          {/* External links */}
+          <div className="flex flex-wrap justify-center gap-6 text-xs tracking-widest uppercase">
+            <a
+              href="https://differentmasks.blogspot.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground/60 hover:text-accent transition-colors duration-300"
+            >
+              Blog
+            </a>
+            <a
+              href="https://matthewtaitauthor.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground/60 hover:text-accent transition-colors duration-300"
+            >
+              Official Site
+            </a>
+            <a
+              href="https://www.facebook.com/mattstait/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground/60 hover:text-accent transition-colors duration-300"
+            >
+              Facebook
+            </a>
+          </div>
+
         </div>
       </footer>
     </div>
